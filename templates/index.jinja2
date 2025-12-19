@@ -1,0 +1,75 @@
+{% import "macros.jinja2" as ui %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Bike Store Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Bike Store Dashboard</h1>
+
+    <div class="stats">
+        {{ ui.stat_card("Стран", countries_count) }}
+        {{ ui.stat_card("Регионов", states_count) }}
+        {{ ui.stat_card("Продаж", sales_count) }}
+        {{ ui.stat_card("Выручка", total_revenue) }}
+    </div>
+
+    <h2>Список стран</h2>
+    {{ ui.country_table(countries) }}
+
+    <h2>Выручка по странам</h2>
+    {{ ui.revenue_table(revenue_by_country) }}
+
+
+
+<h2>Таблица продаж</h2>
+{{ ui.sales_table(sales_sample) }}
+
+    <h2>График выручки по странам</h2>
+
+    <div class="chart-container">
+        <canvas id="revenueChart" width="400" height="400"></canvas>
+    </div>
+
+</div>
+
+<script>
+const ctx = document.getElementById('revenueChart');
+
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: [
+            {% for r in revenue_by_country %}
+                "{{ r.state__country__name }}",
+            {% endfor %}
+        ],
+        datasets: [{
+            data: [
+                {% for r in revenue_by_country %}
+                    {{ r.total }},
+                {% endfor %}
+            ]
+        }]
+    },
+    options: {
+        responsive: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

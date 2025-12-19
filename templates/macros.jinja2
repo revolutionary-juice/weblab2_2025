@@ -1,0 +1,62 @@
+{% macro stat_card(title, value) %}
+<div class="card">
+    <h4>{{ title }}</h4>
+    <p>{{ value }}</p>
+</div>
+{% endmacro %}
+
+
+{% macro country_table(countries) %}
+<table>
+    <tr>
+        <th>#</th>
+        <th>Страна</th>
+    </tr>
+    {% for c in countries %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ c.name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endmacro %}
+
+
+{% macro revenue_table(data) %}
+<table>
+    <tr>
+        <th>Страна</th>
+        <th>Выручка</th>
+    </tr>
+    {% for r in data %}
+    <tr>
+        <td>{{ r.state__country__name }}</td>
+        <td>{{ r.total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endmacro %}
+
+{% macro sales_table(sales) %}
+<table>
+    <tr>
+        <th>Дата</th>
+        <th>Страна</th>
+        <th>Регион</th>
+        <th>Товар</th>
+        <th>Кол-во</th>
+        <th>Выручка</th>
+    </tr>
+    {% for s in sales %}
+    <tr>
+        <td>{{ s.date }}</td>
+        <td>{{ s.state.country.name }}</td>
+        <td>{{ s.state.name }}</td>
+        <td>{{ s.product.name }}</td>
+        <td>{{ s.quantity }}</td>
+        <td>{{ s.revenue }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endmacro %}
+
